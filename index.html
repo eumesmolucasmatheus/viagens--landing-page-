@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viagens - Landing Page</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navegação */
+        nav {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: #ff6b6b;
+            transform: translateY(-2px);
+        }
+
+        /* Main e Banner */
+        main {
+            margin-top: 70px;
+        }
+
+        #home {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+            url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .banner-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .banner-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .banner-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        #tripme, #meetus, #advice {
+            scroll-margin-top: 70px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff6b6b;
+            margin: 1rem auto;
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #ff5252;
+            transform: scale(1.05);
+        }
+
+        /* Seção MeetUs */
+        .meet-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .meet-text h3 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .meet-text p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .meet-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .meet-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Seção Advice */
+        .advice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .advice-item {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .advice-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .advice-item h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .advice-item p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .banner-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .banner-content p {
+                font-size: 1.2rem;
+            }
+
+            .meet-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Acessibilidade */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Hover effects adicionais */
+        .nav-links a:focus {
+            outline: 2px solid #ff6b6b;
+            outline-offset: 2px;
+        }
+
+        .btn:focus {
+            outline: 2px solid #ff6b6b;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav>
+        <a href="#home" class="logo">🌍 TripMe</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tripme">TripMe</a></li>
+            <li><a href="#meetus">MeetUs</a></li>
+            <li><a href="#advice">Advice</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+        <!-- Banner Section / Home -->
+        <section id="home">
+            <div class="banner-content">
+                <h1>Descubra o Mundo</h1>
+                <p>Explore lugares incríveis e crie memórias inesquecíveis</p>
+            </div>
+        </section>
+
+        <!-- TripMe Section -->
+        <section id="tripme">
+            <div class="container">
+                <h2>TripMe</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-icon">🏔️</div>
+                        <h3>Aventuras na Neve</h3>
+                        <p>Explore as melhores estações de esqui nos Alpes Suíços e aproveite paisagens deslumbrantes.</p>
+                        <a href="#tripme" class="btn">Saiba mais</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏖️</div>
+                        <h3>Praias Paradisíacas</h3>
+                        <p>Descubra as praias mais bonitas do Mediterrâneo e relaxe em águas cristalinas.</p>
+                        <a href="#tripme" class="btn">Saiba mais</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏛️</div>
+                        <h3>Cidades Históricas</h3>
+                        <p>Conheça a rica história e arquitetura das mais fascinantes cidades europeias.</p>
+                        <a href="#tripme" class="btn">Saiba mais</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MeetUs Section -->
+        <section id="meetus">
+            <div class="container">
+                <h2>MeetUs</h2>
+                <div class="meet-content">
+                    <div class="meet-text">
+                        <h3>Quem somos nós?</h3>
+                        <p>Somos uma equipe apaixonada por viagens e aventuras. Com mais de 10 anos de experiência no turismo, já ajudamos milhares de viajantes a realizarem o sonho de conhecer o mundo.</p>
+                        <p>Nossa missão é proporcionar experiências únicas e autênticas, conectando pessoas com culturas e paisagens extraordinárias ao redor do globo.</p>
+                        <p>Venha fazer parte dessa história e descubra um mundo de possibilidades com a TripMe!</p>
+                        <a href="#meetus" class="btn">Conheça nossa equipe</a>
+                    </div>
+                    <div class="meet-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                             alt="Equipe TripMe reunida em um escritório moderno, todos sorrindo e trabalhando juntos">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advice Section -->
+        <section id="advice">
+            <div class="container">
+                <h2>Advice</h2>
+                <div class="advice-grid">
+                    <div class="advice-item">
+                        <h3>✈️ Documentação</h3>
+                        <p>Mantenha passaporte e vistos sempre atualizados. Faça cópias digitais e físicas dos documentos importantes.</p>
+                    </div>
+                    <div class="advice-item">
+                        <h3>💰 Orçamento</h3>
+                        <p>Planeje seus gastos com antecedência. Reserve uma quantia extra para imprevistos e emergências.</p>
+                    </div>
+                    <div class="advice-item">
+                        <h3>🏥 Saúde</h3>
+                        <p>Contrate seguro viagem e leve um kit básico de primeiros socorros. Verifique vacinas necessárias.</p>
+                    </div>
+                    <div class="advice-item">
+                        <h3>📱 Conectividade</h3>
+                        <p>Pesquise sobre chips locais ou planos internacionais. Baixe mapas offline antes de viajar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 TripMe. Todos os direitos reservados.</p>
+            <p>Email: contato@tripme.com | Telefone: (11) 99999-9999</p>
+            <a href="#home" class="back-to-top">Voltar ao topo</a>
+        </div>
+    </footer>
+</body>
+</html>
